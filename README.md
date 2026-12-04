@@ -142,11 +142,11 @@ PetaLinux 2018.3 \n \l
 | 11 | Ubuntu 一直自動上鎖 | GNOME 預設 | `gsettings set org.gnome.desktop.screensaver lock-enabled false` 等（自動睡眠會中斷編譯，一併關閉） |
 | 12 | 從 Ubuntu 拖檔案到 Windows 失敗 | VirtualBox 拖放不穩定 | 改用共用資料夾 `D:\vmshare` ↔ `/media/sf_vmshare`（`sudo usermod -aG vboxsf tim` 後免 sudo） |
 | 13 | SD 卡 16GB 只顯示 250MB | 舊樹莓派卡，ext4 分割區 Windows 看不到 | `diskpart clean` 後重建單一 FAT32 分割區 |
+| 14 | 用了哪一個 hdf？ | USB 隨身碟有多個舊專案 | 用修改日期（2026/11/19 15:32）與內容（含 `btnled_ip_0`）確認是 HW2 新版硬體 |
 | 15 | 實機開機 DONE 燈不亮、UART 完全沒輸出 | Zynq PS 沒開 **SD 0**，FSBL 讀不到 SD 卡（XSCT 讀到開機模式 = 5（SD）、BootROM 錯誤碼 0、pc 停在 OCM `0x485c`，代表卡在 FSBL） | Vivado ZYNQ7 → Peripheral I/O Pins 勾 SD 0（MIO 40..45、CD = MIO 47），重新 Export Hardware、petalinux-build、petalinux-package |
 | 16 | 開了 SD 0 還是不行，XSCT 只看得到 `xc7z020`（ARM 核心消失）、`FPGA is not configured` | PS 設定跟板子不符（**Bank 1 設成 3.3V**，板子是 1.8V；DDR 型號也要對），FSBL 在 `ps7_init` 就失敗，晶片進入 lockdown | 用 `unzip -p xxx.hdf '*.hwh' \| grep PCW_...` 讀出 PS 設定比對；改成 Bank 1 = LVCMOS 1.8V、DDR = MT41K256M16 RE-125；另開只有 Zynq PS 的乾淨專案 `hw3_pure` 驗證成功 |
 | 17 | 不確定是板子壞還是自己的檔案壞 | — | 先用同學能開機的 BOOT.BIN 測試，確認板子、SD 卡、COM 埠都正常，再縮小範圍到自己的 FSBL；FSBL 加 `YAML_COMPILER_FLAGS_append = " -DFSBL_DEBUG_INFO"` 可印出除錯訊息 |
 | 18 | PuTTY 畫面出現一堆 `command not found` | PuTTY 按右鍵 = 貼上，不小心把剪貼簿內容送出 | PuTTY 只用左鍵拖曳選取（自動複製），貼上才按右鍵 |
-| 14 | 用了哪一個 hdf？ | USB 隨身碟有多個舊專案 | 用修改日期（2026/11/19 15:32）與內容（含 `btnled_ip_0`）確認是 HW2 新版硬體 |
 
 可忽略的警告：`This is not a supported OS`、`syntax error in expression (10#15~1)`、`No tftp server found`、`sysvinit-inittab scriptlet failed`、`Failed to copy built images to tftp dir`。
 
