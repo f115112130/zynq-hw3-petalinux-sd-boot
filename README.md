@@ -42,7 +42,22 @@ PS 設定必須和 ego-xz7 板子一致，否則 FSBL 會在 `ps7_init` 就失�
 | DDR | DDR3，**MT41K256M16 RE-125**，32 bit（1 GB） |
 | UART 1 | MIO 48 .. 49，115200（Linux 的 ttyPS0） |
 | SD 0 | **MIO 40 .. 45**，Card Detect = MIO 47 |
+| Ethernet 0 | MIO 16 .. 27，MDIO = MIO 52 .. 53 |
 | 晶振 | 33.333333 MHz |
+
+Vivado 的設定截圖（ZYNQ7 Processing System → MIO Configuration / DDR Configuration）：
+
+| Bank 電壓 | DDR 型號 |
+|---|---|
+| ![Bank 0 3.3V、Bank 1 1.8V](docs/ps_config/bank_voltage.png) | ![MT41K256M16 RE-125](docs/ps_config/ddr_part.png) |
+
+| SD 0（MIO 40..45） | UART 1（MIO 48..49） |
+|---|---|
+| ![SD 0](docs/ps_config/sd0.png) | ![UART 1](docs/ps_config/uart1.png) |
+
+| Ethernet 0（MIO 16..27） | Ethernet 0 MDIO（MIO 52..53） |
+|---|---|
+| ![Enet0](docs/ps_config/enet0_mio.png) | ![MDIO](docs/ps_config/enet0_mdio.png) |
 
 ## 環境準備
 1. VirtualBox 建立 Ubuntu 18.04.6 64-bit 虛擬機（8 CPU、8GB RAM、硬碟 ≥150GB）
